@@ -10,9 +10,10 @@ using static System.Console;
 #region class Program -----------------------------------------------------------------------------
 class Program {
    static void Main () {
+      const int MAX = 128;
       int number = 0, divisor = 2;
-      WriteLine ("Think of a number between 1 and 100.\nAnswer each question with Y or N.");
-      while (divisor <= 128) {
+      WriteLine ($"Think of a number between 1 and {MAX}.\nAnswer each question with Y or N.");
+      while (divisor / 2 <= MAX) {
          int remainder = number + divisor / 2;
          Write ($"\nIs the remainder {remainder} when divided by {divisor}? (Y/N): ");
          char answer;
