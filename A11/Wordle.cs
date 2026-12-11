@@ -80,7 +80,8 @@ class Wordle {
             char letter = col < word.Length ? word[col] :
                col == word.Length && !GameOver && !submitted ? NEXTCELL : EMPTYCELL;
             ConsoleColor color = submitted ? GetColor (states[col]) :
-               word.Length > 0 || row == mGuesses.Count ? ConsoleColor.White : ConsoleColor.DarkGray;
+               word.Length > 0 || row == mGuesses.Count
+               ? ConsoleColor.White : ConsoleColor.DarkGray;
             WriteAt (BoardLeft + GRIDLEFT + col * SPACING, 1 + row * SPACING, letter, color);
          }
       }

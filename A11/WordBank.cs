@@ -7,6 +7,7 @@
 // ------------------------------------------------------------------------------------------------
 using System.Reflection;
 
+#region class WordBank ----------------------------------------------------------------------------
 /// <summary>Provides secret words and validates guessed words.</summary>
 class WordBank {
    #region Constructors ---------------------------------------------
@@ -23,21 +24,14 @@ class WordBank {
    #endregion
 
    #region Implementation -------------------------------------------
-   static string[] ReadWords (string fileName) {
-      string resourceName = Assembly.GetExecutingAssembly ()
-         .GetManifestResourceNames ()
-         .FirstOrDefault (name => name.EndsWith (
-            fileName, StringComparison.OrdinalIgnoreCase))
-         ?? throw new FileNotFoundException ($"Resource not found: {fileName}");
-
-      using Stream stream = Assembly.GetExecutingAssembly ()
-         .GetManifestResourceStream (resourceName)!;
-
+   static string[] ReadWords (string file) {
+      string resource = Assembly.GetExecutingAssembly ()
+                                .GetManifestResourceNames ()
+                                .First (a => a.EndsWith (file));
+      using Stream stream = Assembly.GetExecutingAssembly ().GetManifestResourceStream (resource)!;
       using StreamReader reader = new (stream);
-
-      return [.. reader.ReadToEnd ().Split (
-      Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)];
-   }   
+      return [.. reader.ReadToEnd ().Split (Environment.NewLine)];
+   }
    #endregion
 
    #region Constants ------------------------------------------------
@@ -50,3 +44,4 @@ class WordBank {
    readonly HashSet<string> mValidWords;
    #endregion
 }
+#endregion
