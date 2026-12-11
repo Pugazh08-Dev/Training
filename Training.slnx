@@ -3,4 +3,5 @@
   <Project Path="A03/A03.csproj" />
   <Project Path="A06/A06.csproj" />
   <Project Path="A10/A10.csproj" />
+  <Project Path="A11/A11.csproj" />
 </Solution>
