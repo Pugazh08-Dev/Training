@@ -3,7 +3,7 @@
 // Training ~ A training program for new joinees at TRUMPF Metamation.
 // Copyright (c) Metamation India.
 // ------------------------------------------------------------------------------------------------
-// TestCases.cs
+// Program.cs
 // Tests the generic double-ended queue implementation.
 // ------------------------------------------------------------------------------------------------
 using static ESide;
@@ -36,8 +36,8 @@ class TestCases {
 
    // Tests removal from an empty queue.
    static void TestEmptyThrows () {
-      bool passed = Throws (() => sQueue.DequeueHead ()) && Throws (() => sQueue.DequeueTail ());
-      PrintStatus ("Empty queue exceptions", passed);
+      bool isPassed = Throws (() => sQueue.DequeueHead ()) && Throws (() => sQueue.DequeueTail ());
+      PrintStatus ("Empty queue exceptions", isPassed);
    }
 
    // Tests insertion at tail and removal from head.
@@ -58,9 +58,9 @@ class TestCases {
       sQueue.EnqueueTail (30);
       sQueue.EnqueueHead (10);
       sQueue.EnqueueTail (40);
-      bool passed = sQueue.DequeueHead () == 10 && sQueue.DequeueTail () == 40 &&
+      bool isPassed = sQueue.DequeueHead () == 10 && sQueue.DequeueTail () == 40 &&
                     sQueue.DequeueHead () == 20 && sQueue.DequeueTail () == 30 && sQueue.IsEmpty;
-      PrintStatus ("Mixed operations", passed);
+      PrintStatus ("Mixed operations", isPassed);
    }
 
    // Tests circular wrapping at the tail.
@@ -82,15 +82,15 @@ class TestCases {
    // Tests resizing when inserting at the tail.
    static void TestTailResize () {
       Fill (0, sData.Length, Tail);
-      bool passed = sQueue.Count == sData.Length && Check (0, sData.Length, Head);
-      PrintStatus ("Tail resize", passed);
+      bool isPassed = sQueue.Count == sData.Length && Check (0, sData.Length, Head);
+      PrintStatus ("Tail resize", isPassed);
    }
 
    // Tests resizing when inserting at the head.
    static void TestHeadResize () {
       Fill (0, sData.Length, Head);
-      bool passed = sQueue.Count == sData.Length && Check (0, sData.Length, Tail);
-      PrintStatus ("Head resize", passed);
+      bool isPassed = sQueue.Count == sData.Length && Check (0, sData.Length, Tail);
+      PrintStatus ("Head resize", isPassed);
    }
 
    // Tests resizing after the circular array wraps at the tail.
@@ -98,8 +98,8 @@ class TestCases {
       Fill (0, 4, Tail);
       Check (0, 2, Head);
       Fill (4, sData.Length, Tail);
-      bool passed = sQueue.Count == sData.Length - 2 && Check (2, sData.Length, Head);
-      PrintStatus ("Wrapped tail resize", passed);
+      bool isPassed = sQueue.Count == sData.Length - 2 && Check (2, sData.Length, Head);
+      PrintStatus ("Wrapped tail resize", isPassed);
    }
 
    // Tests resizing after the circular array wraps at the head.
@@ -108,17 +108,17 @@ class TestCases {
       Check (0, 2, Head);
       Fill (4, 6, Tail);
       sQueue.EnqueueHead (-10);
-      bool passed = sQueue.DequeueHead () == -10 && Check (2, 6, Head);
-      PrintStatus ("Wrapped head resize", passed);
+      bool isPassed = sQueue.DequeueHead () == -10 && Check (2, 6, Head);
+      PrintStatus ("Wrapped head resize", isPassed);
    }
 
    // Tests multiple capacity expansions.
    static void TestMultipleResize () {
       const int COUNT = 20;
       for (int i = 0; i < COUNT; i++) sQueue.EnqueueTail (i);
-      bool passed = sQueue.Count == COUNT;
-      for (int i = 0; i < COUNT; i++) passed &= sQueue.DequeueHead () == i;
-      PrintStatus ("Multiple resize", passed && sQueue.IsEmpty);
+      bool isPassed = sQueue.Count == COUNT;
+      for (int i = 0; i < COUNT; i++) isPassed &= sQueue.DequeueHead () == i;
+      PrintStatus ("Multiple resize", isPassed && sQueue.IsEmpty);
    }
 
    // Tests reusing the queue after removing all elements.
@@ -126,41 +126,41 @@ class TestCases {
       Fill (0, 3, Tail);
       Check (0, 3, Head);
       Fill (0, sData.Length, Tail);
-      bool passed = Check (0, sData.Length, Head);
-      PrintStatus ("Queue reuse", passed);
+      bool isPassed = Check (0, sData.Length, Head);
+      PrintStatus ("Queue reuse", isPassed);
    }
 
    // Tests the IsEmpty property.
    static void TestIsEmpty () {
-      bool passed = sQueue.IsEmpty;
+      bool isPassed = sQueue.IsEmpty;
       sQueue.EnqueueHead (10);
-      passed &= sQueue.IsEmpty;     // Incorrect: should be false
+      isPassed &= !sQueue.IsEmpty;
       sQueue.DequeueTail ();
-      passed &= sQueue.IsEmpty;
-      PrintStatus ("IsEmpty property", passed);
+      isPassed &= sQueue.IsEmpty;
+      PrintStatus ("IsEmpty property", isPassed);
    }
 
    // Tests the Count property.
    static void TestCount () {
-      bool passed = sQueue.Count == 0;
+      bool isPassed = sQueue.Count == 0;
       sQueue.EnqueueHead (10);
       sQueue.EnqueueTail (20);
-      passed &= sQueue.Count == 5;   // Incorrect: should be 2
+      isPassed &= sQueue.Count == 2;
       sQueue.DequeueHead ();
-      passed &= sQueue.Count == 1;
+      isPassed &= sQueue.Count == 1;
       sQueue.DequeueTail ();
-      passed &= sQueue.Count == 0;
-      PrintStatus ("Count property", passed);
+      isPassed &= sQueue.Count == 0;
+      PrintStatus ("Count property", isPassed);
    }
 
    // Tests clearing the queue.
    static void TestClear () {
       Fill (0, sData.Length, Tail);
       sQueue.Clear ();
-      bool passed = sQueue.IsEmpty && sQueue.Count == 0;
+      bool isPassed = sQueue.IsEmpty && sQueue.Count == 0;
       sQueue.EnqueueHead (100);
-      passed &= sQueue.DequeueTail () == 100;
-      PrintStatus ("Clear operation", passed);
+      isPassed &= sQueue.DequeueTail () == 100;
+      PrintStatus ("Clear operation", isPassed);
    }
 
    // Tests the queue with string values.
@@ -169,9 +169,9 @@ class TestCases {
       queue.EnqueueTail ("C#");
       queue.EnqueueHead ("DotNet");
       queue.EnqueueTail ("WPF");
-      bool passed = queue.DequeueHead () == "DotNet" && queue.DequeueTail () == "WPF" &&
-                    queue.DequeueHead () == "C#" && queue.IsEmpty;
-      PrintStatus ("String queue", passed);
+      bool isPassed = queue.DequeueHead () == "DotNet" && queue.DequeueTail () == "WPF" &&
+                       queue.DequeueHead () == "C#" && queue.IsEmpty;
+      PrintStatus ("String queue", isPassed);
    }
    #endregion
 
@@ -186,12 +186,12 @@ class TestCases {
 
    // Removes and verifies test values from the specified end.
    static bool Check (int from, int to, ESide side) {
-      bool passed = true;
+      bool isPassed = true;
       for (int i = from; i < to; i++) {
          int actual = side == Head ? sQueue.DequeueHead () : sQueue.DequeueTail ();
-         passed &= actual == sData[i];
+         isPassed &= actual == sData[i];
       }
-      return passed;
+      return isPassed;
    }
 
    // Checks whether an operation throws InvalidOperationException.
