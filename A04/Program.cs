@@ -10,14 +10,10 @@
 // ------------------------------------------------------------------------------------------------
 using static System.Console;
 
-var charCount = new Dictionary<char, int> ();
+Dictionary<char, int> charCount = [];
 foreach (var line in File.ReadLines ("words 1.txt")) {
-   foreach (var c in line.ToUpper ()) {
-      if (char.IsLetter (c)) {
-         if (charCount.TryGetValue (c, out int value)) charCount[c] = ++value;
-         else charCount[c] = 1;
-      }
-   }
+   foreach (var c in line.ToUpper ())
+      if (char.IsLetter (c)) charCount[c] = charCount.GetValueOrDefault (c) + 1;
 }
 WriteLine ("Top 7 character counts:");
 
