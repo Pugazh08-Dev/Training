@@ -14,8 +14,8 @@ class Program {
       var groups = ReadWords ().GroupBy (w => new string ([.. w.Order ()]))
          .Where (g => g.Count () > 1)
          .OrderByDescending (g => g.Count ());
-      foreach(var group in groups) {
-         Console.WriteLine ($"{ group.Count ()}: { string.Join (", ", group.OrderBy (w => w))}");
+      foreach (var group in groups) {
+         Console.WriteLine ($"{group.Count ()}: {string.Join (", ", group.OrderBy (w => w))}");
       }
    }
    #endregion
