@@ -45,6 +45,13 @@ class Wordle {
       Clear ();
    }
 
+   static ConsoleColor GetColor (ELetterState state) => state switch {
+      ELetterState.Correct => ConsoleColor.Green,
+      ELetterState.Present => ConsoleColor.Blue,
+      ELetterState.Absent => ConsoleColor.DarkGray,
+      _ => ConsoleColor.White
+   };
+
    void DisplayBoard () {
       if (WindowWidth != mWindowWidth) {
          Clear ();
@@ -102,13 +109,6 @@ class Wordle {
       }
    }
    void DrawLine (int row) => WriteAt (BoardLeft, row, mSeperator, ConsoleColor.DarkGray);
-
-   static ConsoleColor GetColor (ELetterState state) => state switch {
-      ELetterState.Correct => ConsoleColor.Green,
-      ELetterState.Present => ConsoleColor.Blue,
-      ELetterState.Absent => ConsoleColor.DarkGray,
-      _ => ConsoleColor.White
-   };
 
    ELetterState[] GetLetterStates (string guess) {
       var states = new ELetterState[WORDLENGTH];
@@ -172,21 +172,21 @@ class Wordle {
    #endregion
 
    #region Constants ------------------------------------------------
-   const int WORDLENGTH = 5;
-   const int MAXGUESSES = 6;
+   const int ALPHABETLENGTH = 26;
    const int BOARDWIDTH = 21;
+   const int BOARDHEIGHT = 22;
    const int GRIDLEFT = 6;
-   const int SPACING = 2;
    const int KEYBOARDTOP = 13;
    const int KEYSPERROW = 7;
    const int KEYSPACING = 3;
    const int MESSAGETOP = 17;
-   const int BOARDHEIGHT = 22;
-   const int ALPHABETLENGTH = 26;
+   const int MAXGUESSES = 6;
+   const int SPACING = 2;
+   const int WORDLENGTH = 5;
 
    const char EMPTYCELL = '\u00b7';
-   const char NEXTCELL = '\u25cc';
    const char LINECHAR = '\u2500';
+   const char NEXTCELL = '\u25cc';
    #endregion
 
    #region Private data ---------------------------------------------

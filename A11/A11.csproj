@@ -13,10 +13,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="guess.txt">
+    <EmbeddedResource Include="Data\guess.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Validate.txt">
+    <EmbeddedResource Include="Data\Validate.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>

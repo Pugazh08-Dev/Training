@@ -13,8 +13,8 @@ class WordBank {
    #region Constructors ---------------------------------------------
    /// <summary>Load secret words and valid words from embedded resources.</summary>
    public WordBank () {
-      mSecretWords = ReadWords (sSecretWordsResource);
-      mValidWords = [.. ReadWords (sValidWordsResource), .. mSecretWords];
+      mSecretWords = ReadWords (SECRETWORDSRESOURCE);
+      mValidWords = [.. ReadWords (VALIDWORDSRESOURCE), .. mSecretWords];
    }
    #endregion
 
@@ -35,8 +35,8 @@ class WordBank {
    #endregion
 
    #region Constants ------------------------------------------------
-   const string sSecretWordsResource = "guess.txt";
-   const string sValidWordsResource = "Validate.txt";
+   const string SECRETWORDSRESOURCE = "guess.txt";
+   const string VALIDWORDSRESOURCE = "Validate.txt";
    #endregion
 
    #region Private data ---------------------------------------------
