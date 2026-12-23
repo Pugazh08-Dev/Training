@@ -36,7 +36,7 @@ class TestCases {
 
    // Tests removal from an empty queue.
    static void TestEmptyThrows () {
-      bool isPassed = Throws (() => sQueue.DequeueHead ()) && Throws (() => sQueue.DequeueTail ());
+      bool isPassed = DoesThrow (() => sQueue.DequeueHead ()) && DoesThrow (() => sQueue.DequeueTail ());
       PrintStatus ("Empty queue exceptions", isPassed);
    }
 
@@ -195,7 +195,7 @@ class TestCases {
    }
 
    // Checks whether an operation throws InvalidOperationException.
-   static bool Throws (Action action) {
+   static bool DoesThrow (Action action) {
       try {
          action ();
       } catch (InvalidOperationException) {
@@ -205,11 +205,11 @@ class TestCases {
    }
 
    // Displays the test result.
-   static void PrintStatus (string name, bool passed) {
-      if (passed) sPass++; else sFail++;
+   static void PrintStatus (string name, bool isPassed) {
+      if (isPassed) sPass++; else sFail++;
       Write ("[");
-      ForegroundColor = passed ? ConsoleColor.Green : ConsoleColor.Red;
-      Write (passed ? "PASS" : "FAIL");
+      ForegroundColor = isPassed ? ConsoleColor.Green : ConsoleColor.Red;
+      Write (isPassed ? "PASS" : "FAIL");
       ResetColor ();
       WriteLine ($"] {name}");
       sQueue.Clear ();
