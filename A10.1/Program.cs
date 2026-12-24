@@ -15,7 +15,7 @@ class TestCases {
    // Runs all test cases.
    static void Main () {
       WriteLine ("DOUBLE-ENDED QUEUE TEST CASES\n----------------------------------------");
-      TestEmptyThrows ();
+      ThrowsException ();
       TestTailHeadOrder ();
       TestHeadTailOrder ();
       TestMixedOrder ();
@@ -35,7 +35,7 @@ class TestCases {
    }
 
    // Tests removal from an empty queue.
-   static void TestEmptyThrows () {
+   static void ThrowsException () {
       bool isPassed = DoesThrow (() => sQueue.DequeueHead ()) && DoesThrow (() => sQueue.DequeueTail ());
       PrintStatus ("Empty queue exceptions", isPassed);
    }
@@ -43,13 +43,13 @@ class TestCases {
    // Tests insertion at tail and removal from head.
    static void TestTailHeadOrder () {
       Fill (0, sData.Length, Tail);
-      PrintStatus ("Tail to head order", Check (0, sData.Length, Head));
+      PrintStatus ("Tail to head order", isCheck (0, sData.Length, Head));
    }
 
    // Tests insertion at head and removal from tail.
    static void TestHeadTailOrder () {
       Fill (0, sData.Length, Head);
-      PrintStatus ("Head to tail order", Check (0, sData.Length, Tail));
+      PrintStatus ("Head to tail order", isCheck (0, sData.Length, Tail));
    }
 
    // Tests insertion and removal at both ends.
@@ -66,49 +66,49 @@ class TestCases {
    // Tests circular wrapping at the tail.
    static void TestTailWrap () {
       Fill (0, 4, Tail);
-      Check (0, 2, Head);
+      isCheck (0, 2, Head);
       Fill (4, 6, Tail);
-      PrintStatus ("Tail wraparound", Check (2, 6, Head));
+      PrintStatus ("Tail wraparound", isCheck (2, 6, Head));
    }
 
    // Tests circular wrapping at the head.
    static void TestHeadWrap () {
       Fill (0, 4, Head);
-      Check (0, 2, Tail);
+      isCheck (0, 2, Tail);
       Fill (4, 6, Head);
-      PrintStatus ("Head wraparound", Check (2, 6, Tail));
+      PrintStatus ("Head wraparound", isCheck (2, 6, Tail));
    }
 
    // Tests resizing when inserting at the tail.
    static void TestTailResize () {
       Fill (0, sData.Length, Tail);
-      bool isPassed = sQueue.Count == sData.Length && Check (0, sData.Length, Head);
+      bool isPassed = sQueue.Count == sData.Length && isCheck (0, sData.Length, Head);
       PrintStatus ("Tail resize", isPassed);
    }
 
    // Tests resizing when inserting at the head.
    static void TestHeadResize () {
       Fill (0, sData.Length, Head);
-      bool isPassed = sQueue.Count == sData.Length && Check (0, sData.Length, Tail);
+      bool isPassed = sQueue.Count == sData.Length && isCheck (0, sData.Length, Tail);
       PrintStatus ("Head resize", isPassed);
    }
 
    // Tests resizing after the circular array wraps at the tail.
    static void TestWrappedTailResize () {
       Fill (0, 4, Tail);
-      Check (0, 2, Head);
+      isCheck (0, 2, Head);
       Fill (4, sData.Length, Tail);
-      bool isPassed = sQueue.Count == sData.Length - 2 && Check (2, sData.Length, Head);
+      bool isPassed = sQueue.Count == sData.Length - 2 && isCheck (2, sData.Length, Head);
       PrintStatus ("Wrapped tail resize", isPassed);
    }
 
    // Tests resizing after the circular array wraps at the head.
    static void TestWrappedHeadResize () {
       Fill (0, 4, Tail);
-      Check (0, 2, Head);
+      isCheck (0, 2, Head);
       Fill (4, 6, Tail);
       sQueue.EnqueueHead (-10);
-      bool isPassed = sQueue.DequeueHead () == -10 && Check (2, 6, Head);
+      bool isPassed = sQueue.DequeueHead () == -10 && isCheck (2, 6, Head);
       PrintStatus ("Wrapped head resize", isPassed);
    }
 
@@ -124,9 +124,9 @@ class TestCases {
    // Tests reusing the queue after removing all elements.
    static void TestReuse () {
       Fill (0, 3, Tail);
-      Check (0, 3, Head);
+      isCheck (0, 3, Head);
       Fill (0, sData.Length, Tail);
-      bool isPassed = Check (0, sData.Length, Head);
+      bool isPassed = isCheck (0, sData.Length, Head);
       PrintStatus ("Queue reuse", isPassed);
    }
 
@@ -185,7 +185,7 @@ class TestCases {
    }
 
    // Removes and verifies test values from the specified end.
-   static bool Check (int from, int to, ESide side) {
+   static bool isCheck (int from, int to, ESide side) {
       bool isPassed = true;
       for (int i = from; i < to; i++) {
          int actual = side == Head ? sQueue.DequeueHead () : sQueue.DequeueTail ();
