@@ -16,3 +16,4 @@
 *.vcxproj.user
 *.csproj.user
 **/launchSettings.json
+/A01/Program.cs
