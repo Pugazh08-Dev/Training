@@ -35,7 +35,7 @@ class WordBank {
    #endregion
 
    #region Constants ------------------------------------------------
-   const string SECRETWORDSRESOURCE = "guess.txt";
+   const string SECRETWORDSRESOURCE = "Guess.txt";
    const string VALIDWORDSRESOURCE = "Validate.txt";
    #endregion
 
